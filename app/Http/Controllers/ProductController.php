@@ -13,14 +13,10 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $query = Product::with(['category', 'images']);
 
-        // Search
         if ($request->has('search') && $request->search) {
             $query->where(function ($q) use ($request) {
                 $q->where('name', 'like', '%' . $request->search . '%')
@@ -29,17 +25,14 @@ class ProductController extends Controller
             });
         }
 
-        // Filter by category
         if ($request->has('category_id') && $request->category_id) {
             $query->where('category_id', $request->category_id);
         }
 
-        // Filter by status
         if ($request->has('status') && $request->status !== '') {
             $query->where('status', $request->status);
         }
 
-        // Sort
         $sortBy = $request->get('sort_by', 'created_at');
         $sortOrder = $request->get('sort_order', 'desc');
         $query->orderBy($sortBy, $sortOrder);
@@ -50,28 +43,20 @@ class ProductController extends Controller
         return view('products.index', compact('products', 'categories'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         $categories = Category::where('status', true)->get();
         return view('products.create', compact('categories'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreProductRequest $request)
     {
         $data = $request->validated();
 
-        // Generate slug if not provided
         if (empty($data['slug'])) {
             $data['slug'] = Str::slug($data['name']);
         }
 
-        // Ensure unique slug
         $originalSlug = $data['slug'];
         $counter = 1;
         while (Product::where('slug', $data['slug'])->exists()) {
@@ -81,27 +66,20 @@ class ProductController extends Controller
 
         $product = Product::create($data);
 
-        // Handle images
         if ($request->hasFile('images')) {
             $this->storeImages($product, $request->file('images'));
         }
 
         return redirect()->route('products.index')
-            ->with('success', 'Sản phẩm đã được tạo thành công.');
+            ->with('success', 'Product created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Product $product)
     {
         $product->load(['category', 'images']);
         return view('products.show', compact('product'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Product $product)
     {
         $product->load('images');
@@ -109,19 +87,14 @@ class ProductController extends Controller
         return view('products.edit', compact('product', 'categories'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateProductRequest $request, Product $product)
     {
         $data = $request->validated();
 
-        // Generate slug if not provided
         if (empty($data['slug'])) {
             $data['slug'] = Str::slug($data['name']);
         }
 
-        // Ensure unique slug (excluding current product)
         $originalSlug = $data['slug'];
         $counter = 1;
         while (Product::where('slug', $data['slug'])->where('id', '!=', $product->id)->exists()) {
@@ -131,21 +104,16 @@ class ProductController extends Controller
 
         $product->update($data);
 
-        // Handle new images
         if ($request->hasFile('images')) {
             $this->storeImages($product, $request->file('images'));
         }
 
         return redirect()->route('products.index')
-            ->with('success', 'Sản phẩm đã được cập nhật thành công.');
+            ->with('success', 'Product updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Product $product)
     {
-        // Delete associated images
         foreach ($product->images as $image) {
             if (Storage::disk('public')->exists($image->image_path)) {
                 Storage::disk('public')->delete($image->image_path);
@@ -156,12 +124,9 @@ class ProductController extends Controller
         $product->delete();
 
         return redirect()->route('products.index')
-            ->with('success', 'Sản phẩm đã được xóa thành công.');
+            ->with('success', 'Product deleted successfully.');
     }
 
-    /**
-     * Store product images
-     */
     private function storeImages(Product $product, array $images): void
     {
         $sortOrder = $product->images()->max('sort_order') ?? 0;
@@ -179,9 +144,6 @@ class ProductController extends Controller
         }
     }
 
-    /**
-     * Delete product image
-     */
     public function deleteImage(ProductImage $image)
     {
         if (Storage::disk('public')->exists($image->image_path)) {
@@ -190,21 +152,16 @@ class ProductController extends Controller
 
         $image->delete();
 
-        return back()->with('success', 'Hình ảnh đã được xóa.');
+        return back()->with('success', 'Image deleted successfully.');
     }
 
-    /**
-     * Set primary image
-     */
     public function setPrimaryImage(ProductImage $image)
     {
-        // Remove primary from all images of this product
         ProductImage::where('product_id', $image->product_id)
             ->update(['is_primary' => false]);
 
-        // Set this image as primary
         $image->update(['is_primary' => true]);
 
-        return back()->with('success', 'Đã đặt hình ảnh chính.');
+        return back()->with('success', 'Primary image set successfully.');
     }
 }
