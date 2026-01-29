@@ -11,7 +11,25 @@
         <div class="container mx-auto px-4 py-4">
             <div class="flex justify-between items-center">
                 <a href="{{ route('products.index') }}" class="text-xl font-bold text-gray-900">SPStore</a>
-                <a href="{{ route('products.index') }}" class="text-gray-600 hover:text-gray-900">Products</a>
+                <div class="flex gap-4 items-center">
+                    <a href="{{ route('categories.index') }}" class="text-gray-600 hover:text-gray-900">Categories</a>
+                    <a href="{{ route('products.index') }}" class="text-gray-600 hover:text-gray-900">Products</a>
+                    <a href="{{ route('cart.index') }}" class="text-gray-600 hover:text-gray-900 relative">
+                        Cart
+                        @php
+                            $cartCount = \App\Models\Cart::where(function($query) {
+                                if(auth()->check()) {
+                                    $query->where('user_id', auth()->id());
+                                } else {
+                                    $query->where('session_id', session()->getId());
+                                }
+                            })->sum('quantity');
+                        @endphp
+                        @if($cartCount > 0)
+                            <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">{{ $cartCount }}</span>
+                        @endif
+                    </a>
+                </div>
             </div>
         </div>
     </nav>

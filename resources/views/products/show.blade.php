@@ -19,6 +19,21 @@
         </div>
     </div>
 
+    @if($product->status && $product->stock_quantity > 0)
+        <div class="bg-white shadow rounded-lg p-6 mb-6">
+            <form action="{{ route('cart.add', $product) }}" method="POST" class="flex items-end gap-4">
+                @csrf
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                    <input type="number" name="quantity" value="1" min="1" max="{{ $product->stock_quantity }}" class="w-24 border rounded px-3 py-2">
+                </div>
+                <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+                    Add to Cart
+                </button>
+            </form>
+        </div>
+    @endif
+
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-6">
             <div class="bg-white shadow rounded-lg p-6">

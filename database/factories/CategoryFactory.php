@@ -1,0 +1,48 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Category;
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Category>
+ */
+class CategoryFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        $sportNames = [
+            'Tennis', 'Volleyball', 'Baseball', 'Soccer', 'Golf', 
+            'Boxing', 'Martial Arts', 'Skating', 'Skiing', 'Surfing'
+        ];
+        
+        $name = fake()->randomElement($sportNames);
+        
+        return [
+            'name' => $name,
+            'slug' => Str::slug($name),
+            'description' => fake()->sentence(),
+            'image' => null,
+            'parent_id' => null,
+            'status' => true,
+            'sort_order' => fake()->numberBetween(0, 100),
+        ];
+    }
+
+    /**
+     * Indicate that the category has a parent.
+     */
+    public function withParent(Category $parent): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'parent_id' => $parent->id,
+        ]);
+    }
+}
