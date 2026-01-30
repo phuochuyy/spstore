@@ -29,6 +29,19 @@
                             <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">{{ $cartCount }}</span>
                         @endif
                     </a>
+
+                    <span class="text-gray-300">|</span>
+
+                    @auth
+                        <span class="text-gray-600">{{ auth()->user()->name }}</span>
+                        <form action="{{ route('logout') }}" method="POST" class="inline">
+                            @csrf
+                            <button type="submit" class="text-gray-600 hover:text-gray-900">Logout</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" class="text-gray-600 hover:text-gray-900">Login</a>
+                        <a href="{{ route('register') }}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Register</a>
+                    @endauth
                 </div>
             </div>
         </div>
