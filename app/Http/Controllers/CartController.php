@@ -31,7 +31,7 @@ class CartController extends Controller
         $userId = Auth::id();
 
         if ($product->stock_quantity < $quantity) {
-            return back()->with('error', 'Insufficient stock available.');
+            return back()->with('error', 'Insufficient stock.');
         }
 
         $cartItem = Cart::where('product_id', $product->id)
@@ -47,7 +47,7 @@ class CartController extends Controller
         if ($cartItem) {
             $newQuantity = $cartItem->quantity + $quantity;
             if ($newQuantity > $product->stock_quantity) {
-                return back()->with('error', 'Cannot add more items. Stock limit reached.');
+                return back()->with('error', 'Cannot add more. Stock limit reached.');
             }
             $cartItem->update(['quantity' => $newQuantity]);
         } else {
@@ -59,7 +59,7 @@ class CartController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Product added to cart successfully.');
+        return back()->with('success', 'Product added to cart.');
     }
 
     public function update(Request $request, Cart $cart)
@@ -69,12 +69,12 @@ class CartController extends Controller
         ]);
 
         if ($request->quantity > $cart->product->stock_quantity) {
-            return back()->with('error', 'Insufficient stock available.');
+            return back()->with('error', 'Insufficient stock.');
         }
 
         $cart->update(['quantity' => $request->quantity]);
 
-        return back()->with('success', 'Cart updated successfully.');
+        return back()->with('success', 'Cart updated.');
     }
 
     public function destroy(Cart $cart)
@@ -98,7 +98,7 @@ class CartController extends Controller
         })->delete();
 
         return redirect()->route('cart.index')
-            ->with('success', 'Cart cleared successfully.');
+            ->with('success', 'Cart cleared.');
     }
 
     private function getCartItems()

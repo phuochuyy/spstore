@@ -14,7 +14,7 @@ return [
 
     'files' => storage_path('framework/sessions'),
 
-    'connection' => env('SESSION_CONNECTION'),
+    'connection' => env('SESSION_CONNECTION') ?? env('DB_CONNECTION', 'pgsql'),
 
     'table' => env('SESSION_TABLE', 'sessions'),
 

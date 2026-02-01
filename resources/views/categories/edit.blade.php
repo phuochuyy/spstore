@@ -57,9 +57,9 @@
             <div class="md:col-span-2">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Current Image</label>
                 @if($category->image)
-                    <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" class="w-32 h-32 object-cover rounded mb-2">
+                    <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" class="w-32 h-32 object-cover rounded mb-2" onerror="this.src='{{ asset('images/placeholder.svg') }}'">
                 @else
-                    <p class="text-sm text-gray-500">No image</p>
+                    <img src="{{ asset('images/placeholder.svg') }}" alt="{{ $category->name }}" class="w-32 h-32 object-cover rounded mb-2">
                 @endif
             </div>
 

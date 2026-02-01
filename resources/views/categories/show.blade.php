@@ -38,15 +38,19 @@
                             <div class="border rounded p-3">
                                 <div class="flex items-center gap-3">
                                     @if($product->images->first())
-                                        <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}" class="w-16 h-16 object-cover rounded">
+                                        <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}" class="w-16 h-16 object-cover rounded" onerror="this.src='{{ asset('images/placeholder.svg') }}'">
                                     @else
-                                        <div class="w-16 h-16 bg-gray-200 rounded"></div>
+                                        <img src="{{ asset('images/placeholder.svg') }}" alt="{{ $product->name }}" class="w-16 h-16 object-cover rounded">
                                     @endif
                                     <div class="flex-1">
                                         <a href="{{ route('products.show', $product) }}" class="font-medium text-gray-900 hover:text-blue-600">
                                             {{ $product->name }}
                                         </a>
-                                        <p class="text-sm text-gray-600">SKU: {{ $product->sku }}</p>
+                                        @auth
+                                        @if(auth()->user()->isManagerOrAbove())
+                                            <p class="text-sm text-gray-600">SKU: {{ $product->sku }}</p>
+                                        @endif
+                                    @endauth
                                     </div>
                                 </div>
                             </div>
@@ -67,14 +71,16 @@
             <div class="bg-white shadow rounded-lg p-6">
                 <h2 class="text-lg font-semibold text-gray-900 mb-4">Basic Information</h2>
                 <div class="space-y-4">
-                    @if($category->image)
-                        <div>
+                    <div>
                             <dt class="text-sm font-medium text-gray-500 mb-2">Image</dt>
                             <dd>
-                                <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" class="w-full h-48 object-cover rounded">
+                                @if($category->image)
+                                    <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" class="w-full h-48 object-cover rounded" onerror="this.src='{{ asset('images/placeholder.svg') }}'">
+                                @else
+                                    <img src="{{ asset('images/placeholder.svg') }}" alt="{{ $category->name }}" class="w-full h-48 object-cover rounded">
+                                @endif
                             </dd>
                         </div>
-                    @endif
                     <div>
                         <dt class="text-sm font-medium text-gray-500">Slug</dt>
                         <dd class="text-sm text-gray-900 mt-1">{{ $category->slug }}</dd>

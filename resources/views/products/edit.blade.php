@@ -97,7 +97,7 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     @foreach($product->images as $image)
                         <div class="relative">
-                            <img src="{{ asset('storage/' . $image->image_path) }}" alt="Product image" class="w-full h-32 object-cover rounded">
+                            <img src="{{ asset('storage/' . $image->image_path) }}" alt="Product image" class="w-full h-32 object-cover rounded" onerror="this.src='{{ asset('images/placeholder.svg') }}'">
                             @if($image->is_primary)
                                 <span class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">Primary</span>
                             @endif

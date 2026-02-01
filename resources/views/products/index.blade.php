@@ -57,10 +57,14 @@
                 <tr>
                     <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Image</th>
                     <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Product Name</th>
-                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">SKU</th>
+                    @auth
+                        @if(auth()->user()->isManagerOrAbove())
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">SKU</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Stock</th>
+                        @endif
+                    @endauth
                     <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Category</th>
                     <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Price</th>
-                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Stock</th>
                     <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Status</th>
                     <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Actions</th>
                 </tr>
@@ -70,15 +74,18 @@
                     <tr class="hover:bg-gray-50">
                         <td class="px-4 py-3">
                             @if($product->images->first())
-                                <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}" class="w-12 h-12 object-cover rounded">
+                                <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}" class="w-12 h-12 object-cover rounded" onerror="this.src='{{ asset('images/placeholder.svg') }}'">
                             @else
-                                <div class="w-12 h-12 bg-gray-200 rounded flex items-center justify-center">
-                                    <span class="text-gray-400 text-xs">No image</span>
-                                </div>
+                                <img src="{{ asset('images/placeholder.svg') }}" alt="{{ $product->name }}" class="w-12 h-12 object-cover rounded">
                             @endif
                         </td>
                         <td class="px-4 py-3 text-sm text-gray-900">{{ $product->name }}</td>
-                        <td class="px-4 py-3 text-sm text-gray-600">{{ $product->sku }}</td>
+                        @auth
+                            @if(auth()->user()->isManagerOrAbove())
+                                <td class="px-4 py-3 text-sm text-gray-600">{{ $product->sku }}</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">{{ $product->stock_quantity }}</td>
+                            @endif
+                        @endauth
                         <td class="px-4 py-3 text-sm text-gray-600">{{ $product->category->name ?? '-' }}</td>
                         <td class="px-4 py-3 text-sm">
                             @if($product->sale_price)
@@ -88,7 +95,6 @@
                                 <span class="font-semibold">${{ number_format($product->price, 2) }}</span>
                             @endif
                         </td>
-                        <td class="px-4 py-3 text-sm text-gray-600">{{ $product->stock_quantity }}</td>
                         <td class="px-4 py-3">
                             @if($product->status)
                                 <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-semibold">Active</span>

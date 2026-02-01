@@ -135,7 +135,7 @@ class CategoryController extends Controller
 
         if ($category->children()->count() > 0) {
             return redirect()->route('categories.index')
-                ->with('error', 'Cannot delete category with subcategories.');
+                ->with('error', 'Không thể xóa danh mục có danh mục con.');
         }
 
         if ($category->image && Storage::disk('public')->exists($category->image)) {

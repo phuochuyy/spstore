@@ -32,6 +32,12 @@ class AuthController extends Controller
             // Merge guest cart to user cart
             $this->mergeGuestCart();
 
+            $allowedRedirects = ['checkout.index', 'cart.index', 'orders.index'];
+            if ($request->filled('redirect') && in_array($request->redirect, $allowedRedirects)) {
+                return redirect()->route($request->redirect)
+                    ->with('success', 'Welcome back, ' . Auth::user()->name . '!');
+            }
+
             return redirect()->intended(route('products.index'))
                 ->with('success', 'Welcome back, ' . Auth::user()->name . '!');
         }
@@ -77,7 +83,7 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('products.index')
-            ->with('success', 'You have been logged out.');
+            ->with('success', 'You have been signed out.');
     }
 
     /**

@@ -70,11 +70,9 @@
                     <tr class="hover:bg-gray-50">
                         <td class="px-4 py-3">
                             @if($category->image)
-                                <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" class="w-12 h-12 object-cover rounded">
+                                <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" class="w-12 h-12 object-cover rounded" onerror="this.src='{{ asset('images/placeholder.svg') }}'">
                             @else
-                                <div class="w-12 h-12 bg-gray-200 rounded flex items-center justify-center">
-                                    <span class="text-gray-400 text-xs">No image</span>
-                                </div>
+                                <img src="{{ asset('images/placeholder.svg') }}" alt="{{ $category->name }}" class="w-12 h-12 object-cover rounded">
                             @endif
                         </td>
                         <td class="px-4 py-3 text-sm text-gray-900">

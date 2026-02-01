@@ -67,9 +67,9 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center">
                                 @if($product->images->first())
-                                    <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}" class="w-10 h-10 object-cover rounded mr-3">
+                                    <img src="{{ asset('storage/' . $product->images->first()->image_path) }}" alt="{{ $product->name }}" class="w-10 h-10 object-cover rounded mr-3" onerror="this.src='{{ asset('images/placeholder.svg') }}'">
                                 @else
-                                    <div class="w-10 h-10 bg-gray-200 rounded mr-3"></div>
+                                    <img src="{{ asset('images/placeholder.svg') }}" alt="{{ $product->name }}" class="w-10 h-10 object-cover rounded mr-3">
                                 @endif
                                 <span class="text-sm font-medium text-gray-900">{{ $product->name }}</span>
                             </div>

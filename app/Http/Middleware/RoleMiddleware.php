@@ -21,7 +21,7 @@ class RoleMiddleware
     {
         if (!auth()->check()) {
             return redirect()->route('login')
-                ->with('error', 'Please login to access this page.');
+                ->with('error', 'Please sign in to access this page.');
         }
 
         $user = auth()->user();

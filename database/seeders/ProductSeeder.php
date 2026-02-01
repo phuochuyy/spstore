@@ -6,14 +6,20 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 class ProductSeeder extends Seeder
 {
+    /** Path to placeholder image in storage (relative to disk root). */
+    public const PLACEHOLDER_PATH = 'products/placeholder.svg';
+
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        $this->ensurePlaceholderExists();
+
         // Get all categories (both main and sub-categories)
         $allCategories = Category::all();
         $subCategories = Category::whereNotNull('parent_id')->get();
@@ -39,7 +45,7 @@ class ProductSeeder extends Seeder
                                 'is_primary' => true,
                             ],
                             [
-                                'image_path' => 'products/sports/placeholder.jpg',
+                                'image_path' => self::PLACEHOLDER_PATH,
                                 'sort_order' => 0,
                             ]
                         );
@@ -61,7 +67,7 @@ class ProductSeeder extends Seeder
                             'is_primary' => true,
                         ],
                         [
-                            'image_path' => 'products/sports/placeholder.jpg',
+                            'image_path' => self::PLACEHOLDER_PATH,
                             'sort_order' => 0,
                         ]
                     );
@@ -82,7 +88,7 @@ class ProductSeeder extends Seeder
                             'is_primary' => true,
                         ],
                         [
-                            'image_path' => 'products/sports/placeholder.jpg',
+                            'image_path' => self::PLACEHOLDER_PATH,
                             'sort_order' => 0,
                         ]
                     );
@@ -107,13 +113,29 @@ class ProductSeeder extends Seeder
                                     'is_primary' => true,
                                 ],
                                 [
-                                    'image_path' => 'products/sports/placeholder.jpg',
+                                    'image_path' => self::PLACEHOLDER_PATH,
                                     'sort_order' => 0,
                                 ]
-                            );
-                        });
+                        );
+                    });
                 }
             }
         }
+    }
+
+    /**
+     * Copy placeholder from public to storage so seeded products display an image.
+     */
+    private function ensurePlaceholderExists(): void
+    {
+        $disk = Storage::disk('public');
+        if ($disk->exists(self::PLACEHOLDER_PATH)) {
+            return;
+        }
+        $source = public_path('images/placeholder.svg');
+        if (!is_file($source)) {
+            return;
+        }
+        $disk->put(self::PLACEHOLDER_PATH, file_get_contents($source));
     }
 }

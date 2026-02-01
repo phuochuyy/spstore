@@ -21,7 +21,7 @@ Route::get('/', function () {
         ->get();
     
     return view('welcome', compact('featuredProducts', 'categories'));
-});
+})->name('home');
 
 /*
 |--------------------------------------------------------------------------
@@ -52,6 +52,30 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Profile
+    Route::get('profile', [App\Http\Controllers\ProfileController::class, 'show'])->name('profile.show');
+    Route::put('profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+    Route::get('profile/password', [App\Http\Controllers\ProfileController::class, 'editPassword'])->name('profile.password');
+    Route::put('profile/password', [App\Http\Controllers\ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
+    // Addresses
+    Route::get('addresses', [App\Http\Controllers\AddressController::class, 'index'])->name('addresses.index');
+    Route::get('addresses/create', [App\Http\Controllers\AddressController::class, 'create'])->name('addresses.create');
+    Route::post('addresses', [App\Http\Controllers\AddressController::class, 'store'])->name('addresses.store');
+    Route::get('addresses/{address}/edit', [App\Http\Controllers\AddressController::class, 'edit'])->name('addresses.edit');
+    Route::put('addresses/{address}', [App\Http\Controllers\AddressController::class, 'update'])->name('addresses.update');
+    Route::delete('addresses/{address}', [App\Http\Controllers\AddressController::class, 'destroy'])->name('addresses.destroy');
+    Route::patch('addresses/{address}/default', [App\Http\Controllers\AddressController::class, 'setDefault'])->name('addresses.set-default');
+
+    // Checkout (auth required)
+    Route::get('checkout', [App\Http\Controllers\CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('checkout', [App\Http\Controllers\CheckoutController::class, 'store'])->name('checkout.store');
+
+    // Orders (user)
+    Route::get('orders', [App\Http\Controllers\OrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{order}', [App\Http\Controllers\OrderController::class, 'show'])->name('orders.show');
+    Route::patch('orders/{order}/cancel', [App\Http\Controllers\OrderController::class, 'cancel'])->name('orders.cancel');
 });
 
 /*
@@ -70,6 +94,10 @@ Route::middleware('staff')->prefix('staff')->name('staff.')->group(function () {
     // Inventory management - update stock
     Route::get('inventory', [ProductController::class, 'inventory'])->name('inventory');
     Route::put('inventory/{product}', [ProductController::class, 'updateStock'])->name('inventory.update');
+
+    // Orders (staff/manager: list all, update status)
+    Route::get('orders', [App\Http\Controllers\OrderController::class, 'list'])->name('orders.index');
+    Route::patch('orders/{order}/status', [App\Http\Controllers\OrderController::class, 'updateStatus'])->name('orders.update-status');
 });
 
 /*
