@@ -164,4 +164,60 @@ class ProductController extends Controller
 
         return back()->with('success', 'Primary image set successfully.');
     }
+
+    /**
+     * Display inventory management page (Staff)
+     */
+    public function inventory(Request $request)
+    {
+        $query = Product::with(['category', 'images']);
+
+        if ($request->has('search') && $request->search) {
+            $query->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('sku', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        if ($request->has('category_id') && $request->category_id) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        if ($request->has('stock') && $request->stock) {
+            switch ($request->stock) {
+                case 'low':
+                    $query->where('stock_quantity', '<', 10)->where('stock_quantity', '>', 0);
+                    break;
+                case 'out':
+                    $query->where('stock_quantity', '<=', 0);
+                    break;
+                case 'in':
+                    $query->where('stock_quantity', '>', 0);
+                    break;
+            }
+        }
+
+        $query->orderBy('stock_quantity', 'asc');
+
+        $products = $query->paginate(20);
+        $categories = Category::where('status', true)->get();
+
+        return view('staff.inventory', compact('products', 'categories'));
+    }
+
+    /**
+     * Update product stock (Staff)
+     */
+    public function updateStock(Request $request, Product $product)
+    {
+        $request->validate([
+            'stock_quantity' => ['required', 'integer', 'min:0'],
+        ]);
+
+        $product->update([
+            'stock_quantity' => $request->stock_quantity,
+        ]);
+
+        return back()->with('success', 'Stock updated for ' . $product->name);
+    }
 }

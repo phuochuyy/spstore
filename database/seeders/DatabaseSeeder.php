@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create admin user (only if doesn't exist)
+        // Create admin user
         User::firstOrCreate(
             ['email' => 'admin@example.com'],
             [
@@ -23,24 +23,52 @@ class DatabaseSeeder extends Seeder
                 'email' => 'admin@example.com',
                 'password' => \Illuminate\Support\Facades\Hash::make('password'),
                 'email_verified_at' => now(),
+                'role' => User::ROLE_ADMIN,
             ]
         );
 
-        // Create test user (only if doesn't exist)
+        // Create manager user
         User::firstOrCreate(
-            ['email' => 'test@example.com'],
+            ['email' => 'manager@example.com'],
             [
-                'name' => 'Test User',
-                'email' => 'test@example.com',
+                'name' => 'Manager User',
+                'email' => 'manager@example.com',
                 'password' => \Illuminate\Support\Facades\Hash::make('password'),
                 'email_verified_at' => now(),
+                'role' => User::ROLE_MANAGER,
             ]
         );
 
-        // Create additional users (only if we don't have enough)
+        // Create staff user
+        User::firstOrCreate(
+            ['email' => 'staff@example.com'],
+            [
+                'name' => 'Staff User',
+                'email' => 'staff@example.com',
+                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'email_verified_at' => now(),
+                'role' => User::ROLE_STAFF,
+            ]
+        );
+
+        // Create customer user
+        User::firstOrCreate(
+            ['email' => 'customer@example.com'],
+            [
+                'name' => 'Customer User',
+                'email' => 'customer@example.com',
+                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'email_verified_at' => now(),
+                'role' => User::ROLE_CUSTOMER,
+            ]
+        );
+
+        // Create additional customer users (only if we don't have enough)
         $existingUsersCount = User::count();
         if ($existingUsersCount < 10) {
-            User::factory(10 - $existingUsersCount)->create();
+            User::factory(10 - $existingUsersCount)->create([
+                'role' => User::ROLE_CUSTOMER,
+            ]);
         }
 
         // Seed categories first (products depend on categories)

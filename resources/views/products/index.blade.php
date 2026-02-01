@@ -9,9 +9,13 @@
             <h1 class="text-2xl font-semibold text-gray-900">Products</h1>
             <p class="text-sm text-gray-600 mt-1">List of all products in the system</p>
         </div>
-        <a href="{{ route('products.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-            Add Product
-        </a>
+        @auth
+            @if(auth()->user()->canManageProducts())
+                <a href="{{ route('products.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                    Add Product
+                </a>
+            @endif
+        @endauth
     </div>
 
     <div class="bg-white p-4 rounded shadow mb-6">
@@ -94,12 +98,16 @@
                         </td>
                         <td class="px-4 py-3 text-sm">
                             <a href="{{ route('products.show', $product) }}" class="text-blue-600 hover:text-blue-900 mr-3">View</a>
-                            <a href="{{ route('products.edit', $product) }}" class="text-blue-600 hover:text-blue-900 mr-3">Edit</a>
-                            <form action="{{ route('products.destroy', $product) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this product?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
-                            </form>
+                            @auth
+                                @if(auth()->user()->canManageProducts())
+                                    <a href="{{ route('products.edit', $product) }}" class="text-blue-600 hover:text-blue-900 mr-3">Edit</a>
+                                    <form action="{{ route('products.destroy', $product) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
+                                    </form>
+                                @endif
+                            @endauth
                         </td>
                     </tr>
                 @empty

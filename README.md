@@ -1,59 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SPStore - E-commerce Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Ứng dụng thương mại điện tử được xây dựng với Laravel 12 và Tailwind CSS 4.
 
-## About Laravel
+## Quick Start
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+```bash
+# Clone và cài đặt
+git clone <repository-url> spstore
+cd spstore
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+# Cài dependencies
+composer install
+npm install
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# Cấu hình
+cp .env.example .env
+php artisan key:generate
 
-## Learning Laravel
+# Database (chọn 1 trong 2)
+# Option A: Docker (PostgreSQL + Redis)
+docker compose up -d
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+# Option B: SQLite
+touch database/database.sqlite
+# Sửa .env: DB_CONNECTION=sqlite
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# Migrate và seed
+php artisan migrate --seed
+php artisan storage:link
 
-## Laravel Sponsors
+# Chạy
+composer run dev
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Truy cập: http://127.0.0.1:8000
 
-### Premium Partners
+## Tài khoản mẫu
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Email | Password | Role |
+|-------|----------|------|
+| admin@example.com | password | Admin |
+| manager@example.com | password | Manager |
+| staff@example.com | password | Staff |
+| customer@example.com | password | Customer |
 
-## Contributing
+## Công nghệ
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **Backend**: Laravel 12, PHP 8.2+
+- **Frontend**: Tailwind CSS 4, Vite 7
+- **Database**: PostgreSQL 16 / SQLite
+- **Cache**: Redis 7 / File
 
-## Code of Conduct
+## Tính năng chính
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Đã hoàn thành ✅
+- Authentication (Đăng ký, Đăng nhập, Đăng xuất)
+- Authorization (4 Roles, 10+ Permissions)
+- Product Management (CRUD, Images, Stock)
+- Category Management (CRUD, Nested)
+- Shopping Cart (Guest + User)
+- Staff Dashboard & Inventory
+- Admin Dashboard
 
-## Security Vulnerabilities
+### Đang phát triển 🔄
+- Checkout Flow
+- Order Management
+- User Profile
+- Coupon System
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Tài liệu
+
+| Document | Mô tả |
+|----------|-------|
+| [Project Overview](docs/PROJECT_OVERVIEW.md) | Tổng quan dự án |
+| [Database Schema](docs/DATABASE_SCHEMA.md) | Cấu trúc database |
+| [Routes](docs/ROUTES.md) | Danh sách routes |
+| [Authorization](docs/AUTHORIZATION.md) | Hệ thống phân quyền |
+| [Features](docs/FEATURES.md) | Danh sách tính năng |
+| [Setup Guide](docs/SETUP.md) | Hướng dẫn cài đặt |
+| [TODO](docs/TODO.md) | Các việc cần làm |
+
+## Cấu trúc thư mục
+
+```
+spstore/
+├── app/
+│   ├── Http/Controllers/    # Controllers
+│   ├── Http/Middleware/     # Auth middleware
+│   ├── Http/Requests/       # Form validation
+│   └── Models/              # Eloquent models
+├── database/
+│   ├── migrations/          # Database schema
+│   ├── seeders/             # Sample data
+│   └── factories/           # Model factories
+├── docs/                    # Documentation
+├── resources/views/         # Blade templates
+├── routes/web.php           # Route definitions
+└── tests/                   # Test files
+```
+
+## Lệnh hữu ích
+
+```bash
+# Development
+composer run dev          # Chạy server + vite + queue
+php artisan serve         # Chỉ chạy server
+
+# Database
+php artisan migrate       # Chạy migrations
+php artisan db:seed       # Seed data
+php artisan migrate:fresh --seed  # Reset database
+
+# Cache
+php artisan cache:clear
+php artisan config:clear
+
+# Testing
+php artisan test
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT License

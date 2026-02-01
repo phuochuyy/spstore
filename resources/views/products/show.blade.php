@@ -10,9 +10,13 @@
             <p class="text-sm text-gray-600 mt-1">Product Details</p>
         </div>
         <div class="flex gap-3">
-            <a href="{{ route('products.edit', $product) }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-                Edit
-            </a>
+            @auth
+                @if(auth()->user()->canManageProducts())
+                    <a href="{{ route('products.edit', $product) }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                        Edit
+                    </a>
+                @endif
+            @endauth
             <a href="{{ route('products.index') }}" class="bg-gray-200 text-gray-900 px-4 py-2 rounded hover:bg-gray-300">
                 Back
             </a>

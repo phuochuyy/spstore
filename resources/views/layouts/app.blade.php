@@ -30,10 +30,30 @@
                         @endif
                     </a>
 
+                    @auth
+                        {{-- Staff/Manager/Admin Dashboard Links --}}
+                        @if(auth()->user()->isStaffOrAbove())
+                            <span class="text-gray-300">|</span>
+                            @if(auth()->user()->isAdmin())
+                                <a href="{{ route('admin.dashboard') }}" class="text-gray-600 hover:text-gray-900">Admin</a>
+                            @endif
+                            <a href="{{ route('staff.dashboard') }}" class="text-gray-600 hover:text-gray-900">Dashboard</a>
+                        @endif
+                    @endauth
+
                     <span class="text-gray-300">|</span>
 
                     @auth
-                        <span class="text-gray-600">{{ auth()->user()->name }}</span>
+                        <span class="text-gray-600 flex items-center">
+                            {{ auth()->user()->name }}
+                            @if(auth()->user()->isAdmin())
+                                <span class="bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded-full ml-1">Admin</span>
+                            @elseif(auth()->user()->isManager())
+                                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-0.5 rounded-full ml-1">Manager</span>
+                            @elseif(auth()->user()->isStaff())
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded-full ml-1">Staff</span>
+                            @endif
+                        </span>
                         <form action="{{ route('logout') }}" method="POST" class="inline">
                             @csrf
                             <button type="submit" class="text-gray-600 hover:text-gray-900">Logout</button>
